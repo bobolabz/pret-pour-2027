@@ -111,6 +111,9 @@
     kl.textContent = big ? "Voir le contenu du kit" : direct ? "Voir le détail du kit" : "Voir le kit · 29\u00a0€";
     var g = [];
     if (vat === "franchise") g.push(["micro-entrepreneur-franchise-tva", "Franchise de TVA et facture électronique"]);
+    // 24/11/2026 (maillage interne): the answer is labelled "Activité exonérée (soins…)", but only the training guide was
+    // offered; the health professions guide (16/11) now comes first.
+    if (exo) g.push(["facture-electronique-sante", "Soins exonérés\u00a0: infirmiers, kinés, psychologues"]);
     if (exo) g.push(["facture-electronique-formateur", "Activités exonérées\u00a0: l'exemple des formateurs"]);
     if (!exo && has("intl")) g.push(["facture-client-etranger", "Clients et fournisseurs à l'étranger"]);
     if (!exo && has("b2c")) g.push(nat === "services" ? ["facture-electronique-vente-particuliers", "Vente aux particuliers et e-commerce"]
