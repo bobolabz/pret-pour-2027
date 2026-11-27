@@ -68,8 +68,9 @@
           <label><input type="radio" name="nat" id="nat-biens" value="biens"> Des biens</label>
           <label><input type="radio" name="nat" id="nat-mixte" value="mixte"> Les deux</label>
         </div></fieldset>
+        <p class="diag-jump" id="diagjump"><span id="diagjumptxt">Votre résultat est prêt.</span> <a href="#resultat">Voir le détail et ce que le kit apporte pour votre cas <span aria-hidden="true">↓</span></a></p>
       </form>
-      <div class="result">
+      <div class="result" id="resultat" tabindex="-1">
         <p id="diagstatus" role="status" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></p>
         <h3>Vos obligations</h3>
         <ul class="ob" id="obs"></ul>
@@ -225,7 +226,21 @@
     document.getElementById("kitprice").hidden = big;
     document.getElementById("kitlink").textContent = big ? "Voir le contenu du kit" : "Voir le kit · 29\u00a0€";
     mailtoResult();
+    jumpSummary();
   }
+  // 27/11/2026 (conversion (3), 3rd round): on phones the form and the result are stacked; the result starts about
+  // 1,100 px down at 375 px, so a visitor answering the questions saw nothing change. A summary line at the end of the
+  // form (phones only, see .diag-jump in style.css) gives the count and jumps to the full result and the kit box.
+  function jumpSummary() {
+    var n = function (c) { return out.querySelectorAll(".pill." + c).length; };
+    var d = n("done"), u = n("due"), p = [];
+    if (d) p.push(d + (d > 1 ? " obligations déjà en vigueur" : " obligation déjà en vigueur"));
+    if (u) p.push(u + (u > 1 ? " obligations au 1er\u00a0septembre 2027" : " obligation au 1er\u00a0septembre 2027"));
+    document.getElementById("diagjumptxt").textContent = "Votre résultat\u00a0: " + p.join(", ") + ".";
+  }
+  document.querySelector("#diagjump a").addEventListener("click", function () {
+    setTimeout(function () { document.getElementById("resultat").focus({ preventScroll: true }); }, 0);
+  });
   // 17/11/2026 (conversion (3), 2nd round): the result could not be kept or passed on. A mailto link carries a plain-text
   // copy of the answers and obligations to the visitor's own mail client (to themselves or their accountant), with the
   // address of the diagnostic first (a mail client that cuts a long link keeps it). Nothing is sent or stored by the site.
