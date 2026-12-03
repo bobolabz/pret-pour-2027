@@ -27,6 +27,7 @@ https://bobolabz.github.io/pret-pour-2027/articles/facture-electronique-vtc-taxi
 https://bobolabz.github.io/pret-pour-2027/articles/facture-electronique-sante.html
 https://bobolabz.github.io/pret-pour-2027/articles/changer-plateforme-agreee.html
 https://bobolabz.github.io/pret-pour-2027/articles/facture-electronique-agriculteur.html
+https://bobolabz.github.io/pret-pour-2027/articles/facture-expert-comptable.html
 https://bobolabz.github.io/pret-pour-2027/articles/index.html
 https://bobolabz.github.io/pret-pour-2027/diagnostic.html
 https://bobolabz.github.io/pret-pour-2027/integrer-le-diagnostic.html
