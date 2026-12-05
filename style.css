@@ -161,6 +161,9 @@ th { font-family: var(--display); }
 .endbox p { margin: .5rem 0; }
 .endbox-kit { border-top: 1px solid var(--line); margin-top: 1.3rem; padding-top: 1rem; font-size: .97rem; }
 .endbox-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+/* kit cover in the end box (05/12/2026): shows the product before its price; links to the home page preview */
+.endbox-cover { display: block; max-width: 24rem; margin: .2rem 0 .8rem; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.endbox-cover img { display: block; width: 100%; height: auto; }
 /* diagnostic reminder after the first section of long articles (15/11/2026): compact, no price */
 .midbox { border-left: 4px solid var(--teal); background: var(--surface); border-radius: 0 8px 8px 0; padding: .9rem 1.1rem; max-width: 42rem; margin: 2rem 0 .5rem; font-size: .97rem; }
 .midbox p { margin: .3rem 0; }
